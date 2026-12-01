@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="TechSpecAnalyser: Analyze first. Reason second. Report with evidence." width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:6d28d9,100:ec4899&height=200&section=header&text=TechSpecAnalyser&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=From%20Raw%20Code%20to%20Engineering%20Intelligence&descSize=18&descAlignY=58" width="100%"/>
+
+<a href="#"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Analyze+first.;Reason+second.;Report+with+evidence.;AI+should+reason+from+evidence%2C+not+invent+it." alt="Typing animation"/></a>
 
 **A static-analysis-grounded multi-agent system for automated code review & documentation generation**
 
@@ -65,7 +67,23 @@ Specialised agents receive grounded evidence, review their assigned domains and 
 
 ## 🏗️ Architecture
 
-<div align="center"><img src="assets/pipeline.svg" alt="Animated evidence pipeline from source input to evidence-based review" width="100%"/></div>
+```text
+ 📥 SOURCE INPUT ─► 🔒 SECURE PROCESSING ─► ⚙️ STATIC ANALYSIS ─► 🧾 NORMALIZATION ─► 💾 SQLITE
+ Paste·Files·ZIP    Validate·Inspect·Parse   Syntax·AST·Complexity  Findings·Severity·   Derived
+                    Never Execute            Quality·Security       Source·Confidence    results only
+                                                                                              │
+                                                                                              ▼
+                                                                                   🖥️ REVIEW INTERFACE
+                                                                                   Dashboard·History·APIs
+                                                                                              │
+                                                                       ┌──────────────────────┴───────────────────┐
+                                                                       ▼                                          ▼
+                                                               🤖 AI AGENT LAYER                          📄 REPORTING LAYER
+                                                                  (planned)                                  (planned)
+                                                                       └──────────────────────┬───────────────────┘
+                                                                                              ▼
+                                                                             ✅ EVIDENCE-BASED REVIEW & DOCS
+```
 
 | Layer | Responsibility |
 |---|---|
@@ -102,7 +120,7 @@ It never pretends an external tool ran. When an analyzer is unavailable, it fall
 - What the fallback could and could not detect
 </details>
 
-<details><summary><b>🔎 A finding is more than a warning (click to view the schema)</b></summary>
+<details><summary><b>🔎 A finding is more than a warning (click for the schema)</b></summary>
 
 ```json
 {
@@ -128,7 +146,9 @@ Built for traceability, filtering, prioritization and future AI synthesis. Each 
 
 ## 🧠 Designed for AI, Grounded in Analysis
 
-<div align="center"><img src="assets/ai-pipeline.svg" alt="Animated planned AI pipeline" width="100%"/></div>
+```text
+ 🧪 DETERMINISTIC EVIDENCE ─► 🎛️ AI ORCHESTRATOR ─► 🛡️ 🧩 ⚡ SPECIALIST AGENTS ─► 🔍 EVIDENCE VALIDATION ─► 🧬 SYNTHESIS ─► 📘 STRUCTURED REVIEW & DOCS
+```
 
 The multi-agent layer **extends** the deterministic foundation and never replaces it. It is **planned, not implemented**. Its purpose is to separate review responsibilities, reduce unstructured AI output, validate generated observations against available evidence, and synthesise results into coherent technical documentation.
 
@@ -280,6 +300,8 @@ Move code review beyond isolated warnings toward structured engineering understa
 <div align="center">
 
 ### Measure what is real. Explain what matters. Document what you know.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,50:6d28d9,100:0f172a&height=100&section=footer" width="100%"/>
 
 <sub>TechSpecAnalyser · Evidence-first software intelligence · Built for developers</sub>
 
