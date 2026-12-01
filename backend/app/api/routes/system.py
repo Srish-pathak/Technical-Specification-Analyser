@@ -26,5 +26,7 @@ def settings_status():
                    "max_extracted_files": s.max_extracted_files, "retention_days": s.retention_days},
         "supported_extensions": sorted(EXT_INFO),
         "deterministic_analysis_languages": sorted(ANALYZABLE_LANGUAGES),
-        "features_unavailable": ["pdf_analysis", "github_repository_review", "ai_agents", "reports", "documentation_generation"],
+        "github_analysis_languages": ["python", "javascript", "typescript"],
+        "features_available": ["code_analysis", "github_repository_review", "github_push_webhooks", "pdf_analysis", "reports", "history"],
+        "features_unavailable": [] if s.ai_configured else ["ai_agents"],
     }
