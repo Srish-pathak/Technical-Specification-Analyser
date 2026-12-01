@@ -271,27 +271,6 @@ The GitHub reference repositories were inaccessible during the research phase be
 
 ---
 
-## 🗺️ Roadmap
-
-- [x] Secure source intake
-- [x] Deterministic Python analysis foundation
-- [x] AST-based inspection
-- [x] Built-in quality and security checks
-- [x] Analyzer adapter architecture
-- [x] Finding normalization
-- [x] SQLite persistence
-- [ ] Runtime-verified API integration
-- [ ] Frontend-to-backend integration
-- [ ] Six specialized AI agents
-- [ ] Orchestration and synthesis
-- [ ] Evidence-grounded AI validation
-- [ ] Automated documentation generation
-- [ ] Markdown / JSON / PDF report export
-- [ ] GitHub repository review
-- [ ] Real-tool validation
-- [ ] Academic evaluation
-
----
 
 ## 🌅 Vision
 
