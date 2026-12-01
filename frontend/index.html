@@ -20,7 +20,7 @@
 *::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:rgba(196,181,253,.2);border-radius:99px}
 *::-webkit-scrollbar-thumb:hover{background:rgba(196,181,253,.35)}
-html{scroll-padding-top:calc(62px + env(safe-area-inset-top,0px));overflow-x:hidden}
+html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px));overflow-x:hidden}
 body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em}
 a{color:inherit;text-decoration:none}
@@ -44,9 +44,9 @@ button{font:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* shell */
 #root{position:relative;z-index:1;min-height:100vh}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 22px;background:rgba(8,11,26,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--tx);white-space:nowrap}
-.logo-mark{width:28px;height:28px;border-radius:50%;box-shadow:0 0 12px rgba(139,92,246,.55);object-fit:cover;flex:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 20px;background:rgba(8,11,26,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(196,181,253,.11)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;color:var(--tx);white-space:nowrap}
+.logo-mark{width:24px;height:24px;border-radius:50%;box-shadow:0 0 8px rgba(139,92,246,.38);object-fit:cover;flex:none}
 .tl{display:flex;gap:10px;align-items:center;flex:none}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 18px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.2;color:#fff;background:linear-gradient(135deg,var(--v),var(--b));box-shadow:0 4px 16px rgba(139,92,246,.28);transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease;white-space:nowrap}
 .btn:hover:not(:disabled):not(.busy){transform:translateY(-1px);box-shadow:0 6px 22px rgba(139,92,246,.42);border-color:rgba(255,255,255,.22)}
@@ -62,59 +62,75 @@ button{font:inherit;cursor:pointer}
 .btn.menu{display:none}
 .view{animation:in .28s ease both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* landing */
-.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:36px;max-width:1200px;margin:0 auto;padding:44px 28px 36px;min-height:clamp(500px,calc(100vh - 220px),640px)}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;font-size:12.5px;font-weight:500;color:var(--l);background:rgba(139,92,246,.14);border:1px solid var(--line);margin-bottom:18px}
-.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.025em}
-.hero h2{font-size:clamp(19px,2.2vw,24px);color:var(--l);font-weight:500;line-height:1.35;margin:14px 0 16px;max-width:540px;text-wrap:balance}
-.hero p{color:var(--mut);max-width:510px;margin:0 0 26px;font-size:15.5px;line-height:1.65}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;max-width:1200px;margin:0 auto;padding:40px 28px 70px;min-height:calc(100vh - 56px)}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.hero h2{font-size:clamp(20px,2.4vw,27px);color:var(--l);font-weight:500;line-height:1.35;margin:14px 0 16px;max-width:520px}
+.hero p{color:var(--mut);max-width:500px;margin:0 0 28px;font-size:16px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.pw{position:relative;aspect-ratio:1;width:min(100%,440px);justify-self:center;animation:float 11s ease-in-out infinite}
-@keyframes float{50%{transform:translate3d(0,-12px,0)}}
-.rays{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(196,181,253,.2) 0 2deg,transparent 2deg 14deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 42%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 42%,transparent 70%);filter:blur(3px);animation:spin 140s linear infinite}
+.pw{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:center;animation:float 11s ease-in-out infinite}
+@keyframes float{50%{transform:translate3d(0,-14px,0)}}
+.rays{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(196,181,253,.22) 0 2deg,transparent 2deg 14deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 42%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 42%,transparent 70%);filter:blur(3px);animation:spin 140s linear infinite}
 .ring{position:absolute;border-radius:50%;will-change:transform}
-.r1{inset:8%;background:conic-gradient(from 0deg,var(--v),var(--b),var(--l),var(--v));-webkit-mask:radial-gradient(circle,transparent 61%,#000 63%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 61%,#000 63%,#000 70%,transparent 72%);filter:drop-shadow(0 0 14px rgba(139,92,246,.72));animation:spin 28s linear infinite}
+.r1{inset:8%;background:conic-gradient(from 0deg,var(--v),var(--b),var(--l),var(--v));-webkit-mask:radial-gradient(circle,transparent 61%,#000 63%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 61%,#000 63%,#000 70%,transparent 72%);filter:drop-shadow(0 0 16px rgba(139,92,246,.8));animation:spin 28s linear infinite}
 .r2{inset:15%;background:conic-gradient(from 90deg,transparent,var(--b),transparent 45%,var(--v),transparent);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68%,#000 71%,transparent 73%);mask:radial-gradient(circle,transparent 66%,#000 68%,#000 71%,transparent 73%);animation:spin 40s linear infinite reverse}
-.core{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#04050f 0 38%,#1a1245 62%,rgba(139,92,246,.55) 82%,transparent 100%);box-shadow:0 0 80px 8px rgba(139,92,246,.38),inset 0 0 54px rgba(59,130,246,.48);animation:pulse 7s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 105px 16px rgba(139,92,246,.5),inset 0 0 64px rgba(59,130,246,.58)}}
+.core{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#04050f 0 38%,#1a1245 62%,rgba(139,92,246,.55) 82%,transparent 100%);box-shadow:0 0 90px 10px rgba(139,92,246,.4),inset 0 0 60px rgba(59,130,246,.5);animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 120px 20px rgba(139,92,246,.55),inset 0 0 70px rgba(59,130,246,.6)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .orbit{position:absolute;inset:var(--i);animation:spin var(--t) linear infinite;will-change:transform}
-.orbit b{position:absolute;top:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--l);box-shadow:0 0 8px var(--l)}
+.orbit b{position:absolute;top:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--l);box-shadow:0 0 10px var(--l)}
 .hero > div{min-width:0;max-width:100%}
-.feat{max-width:1200px;margin:8px auto 0;padding:0 28px 72px}
+.feat{max-width:1200px;margin:-30px auto 0;padding:0 28px 80px}
 .feat .card{display:flex;flex-direction:column;height:100%}
 .feat .card p{line-height:1.55}
 /* app shell & sidebar */
-.wrap{display:flex;min-height:calc(100vh - 62px);width:100%;max-width:100vw}
-nav{width:240px;flex:none;display:flex;flex-direction:column;padding:0;border-right:1px solid rgba(196,181,253,.1);position:sticky;top:calc(62px + env(safe-area-inset-top,0px));height:calc(100vh - 62px - env(safe-area-inset-top,0px));overflow:hidden;background:#0a0e20}
-.nav-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px 12px;border-bottom:1px solid rgba(255,255,255,.06);flex:none}
+.wrap{display:flex;min-height:calc(100vh - 56px);width:100%;max-width:100vw}
+nav{width:248px;flex:none;display:flex;flex-direction:column;padding:0;border-right:1px solid rgba(196,181,253,.11);position:sticky;top:calc(56px + env(safe-area-inset-top,0px));height:calc(100vh - 56px - env(safe-area-inset-top,0px));overflow:hidden;background:#090d1e}
+.nav-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06);flex:none}
 .nav-brand-link{display:inline-flex;align-items:center;gap:10px;min-width:0;color:var(--tx);font-weight:600;font-size:14.5px;letter-spacing:-.01em}
 .nav-brand-link span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-close-btn{display:none}
-.nav-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 22px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.18) transparent}
+.nav-scroll{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 22px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.18) transparent}
 .nav-scroll::-webkit-scrollbar{width:4px}
 .nav-scroll::-webkit-scrollbar-track{background:transparent}
 .nav-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,.18);border-radius:99px}
 .nav-scroll::-webkit-scrollbar-thumb:hover{background:rgba(196,181,253,.32)}
-.nav-group{margin-bottom:12px}
+.nav-group{margin-bottom:8px}
 .nav-group:last-child{margin-bottom:0}
-.nav-group-title{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:rgba(148,163,184,.68);text-transform:uppercase;padding:4px 14px 6px;display:block}
-.nav-divider{height:1px;background:rgba(255,255,255,.06);margin:8px 14px 10px}
-nav a.nav-item{display:flex;align-items:center;gap:10px;min-height:34px;padding:6px 14px;margin-bottom:2px;border-radius:7px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:450;line-height:1.35;border:1px solid transparent;transition:background-color .14s ease,color .14s ease,border-color .14s ease}
+.nav-group-title{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:rgba(148,163,184,.68);text-transform:uppercase;padding:4px 13px 6px;display:block}
+.nav-divider{height:1px;background:rgba(255,255,255,.06);margin:8px 13px 10px}
+nav a.nav-item{display:flex;align-items:center;gap:11px;min-height:38px;padding:8px 13px;margin-bottom:3px;border-radius:9px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:450;line-height:1.32;border:1px solid transparent;transition:background-color .14s ease,color .14s ease,border-color .14s ease,box-shadow .14s ease}
 nav a.nav-item:last-child{margin-bottom:0}
-nav a.nav-item:hover:not(.on){background:rgba(196,181,253,.05);border-color:transparent;color:#e2e8f0}
-nav a.nav-item.on{color:#f8fafc;font-weight:500;background:rgba(139,92,246,.13);border-color:rgba(139,92,246,.28);box-shadow:none}
+nav a.nav-item:hover:not(.on){background:rgba(196,181,253,.055);border-color:rgba(196,181,253,.08);color:#e2e8f0}
+nav a.nav-item.on{color:#f8fafc;font-weight:500;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(79,70,229,.12));border-color:rgba(167,139,250,.45);box-shadow:0 2px 10px rgba(139,92,246,.12)}
 nav a.nav-item:focus-visible{outline:1.5px solid rgba(196,181,253,.5);outline-offset:-1px}
 .nav-ico{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.nav-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-label{flex:1;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.32}
 .nav-badge{margin-left:auto;font-size:10px;font-weight:500;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.04);color:rgba(148,163,184,.76);border:1px solid rgba(255,255,255,.08);line-height:1.35;flex:none}
 .nav-ext{margin-left:auto;font-size:11px;color:rgba(148,163,184,.55);line-height:1;flex:none}
 #nav-backdrop{display:none}
 svg.i{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-nav a.nav-item .nav-ico svg.i{width:16px;height:16px;opacity:.75}
-nav a.nav-item:hover:not(.on) .nav-ico svg.i{opacity:.92}
-nav a.nav-item.on .nav-ico svg.i{opacity:1;color:var(--l)}
-main{flex:1;min-width:0;padding:28px 32px 48px;max-width:1160px}
+nav a.nav-item .nav-ico svg.i{width:16px;height:16px;opacity:.76}
+nav a.nav-item:hover:not(.on) .nav-ico svg.i{opacity:.95}
+nav a.nav-item.on .nav-ico svg.i{opacity:1;color:#e9d5ff}
+main{flex:1;min-width:0;padding:26px 32px 52px;max-width:1120px}
+/* github review workspace */
+.gh-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid rgba(196,181,253,.12);padding-bottom:12px;flex-wrap:wrap}
+.gh-panel{background:rgba(12,17,34,.82);border:1px solid rgba(196,181,253,.14);border-radius:14px;padding:20px 22px;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.gh-form-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.gh-auth-box{width:100%;background:rgba(8,11,26,.65);border:1px solid rgba(196,181,253,.13);border-radius:10px;margin:12px 0 0}
+.gh-auth-box summary{padding:10px 14px;font-size:13px;color:var(--mut);font-weight:500}
+.gh-auth-box[open] summary{border-bottom:1px solid rgba(196,181,253,.09);color:#e2e8f0}
+.gh-res-hero{background:linear-gradient(135deg,rgba(139,92,246,.15) 0%,rgba(59,130,246,.07) 58%,rgba(12,17,34,.88) 100%);border:1px solid rgba(167,139,250,.3);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.gh-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.gh-stat{background:rgba(8,11,26,.66);border:1px solid rgba(196,181,253,.14);border-radius:10px;padding:13px 15px;min-width:0}
+.gh-stat-label{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.gh-stat-val{font-size:21px;font-weight:700;color:var(--tx);margin-top:4px;line-height:1.2}
+.gh-method{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:10px 13px;border-radius:9px;background:rgba(8,11,26,.52);border:1px solid rgba(196,181,253,.11);font-size:12.5px;color:var(--mut);line-height:1.5}
+.gh-section{margin-bottom:12px;border:1px solid rgba(196,181,253,.16);border-radius:12px;overflow:hidden;background:rgba(12,17,34,.78)}
+.gh-section > summary{padding:13px 18px;background:rgba(16,22,43,.84);font-size:14.5px}
+.gh-section > div{padding:16px 18px 18px}
 .card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 28px rgba(0,0,0,.28);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 a.card:hover,.lift:hover{transform:translateY(-2px);border-color:var(--line-hi);box-shadow:0 12px 32px rgba(0,0,0,.36)}
 .grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -181,10 +197,9 @@ details > div{padding:0 18px 16px;color:var(--mut);font-size:14px}
 .tsa-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
 .tsa-table tbody tr:last-child td{border-bottom:0}
 .tsa-table tbody tr:hover{background:rgba(196,181,253,.04)}
-@media(max-width:1040px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding:32px 24px 36px;gap:28px}.pw{width:min(76%,340px);order:-1}.dash-split{grid-template-columns:minmax(0,1fr)!important}}
-@media(min-width:761px){.top-app .logo-mark{display:none}}
-@media(max-width:760px){.btn.menu{display:inline-flex}.top{padding:0 14px}.top-app .top-brand-text,#health-text{display:none}nav{position:fixed;z-index:45;left:0;top:calc(62px + env(safe-area-inset-top,0px));width:260px;height:calc(100vh - 62px - env(safe-area-inset-top,0px));background:#0a0e20;transform:translateX(-104%);transition:transform .22s ease;box-shadow:8px 0 28px rgba(0,0,0,.5)}nav.open{transform:none}.nav-close-btn{display:inline-flex}#nav-backdrop.open{display:block;position:fixed;inset:calc(62px + env(safe-area-inset-top,0px)) 0 0;background:rgba(4,6,16,.62);backdrop-filter:blur(2px);z-index:40}main{padding:18px 14px 36px;width:100%}.card{padding:16px}.g4,.g3{grid-template-columns:minmax(0,1fr)}.hero{padding:22px 16px 28px}.hero h1{font-size:clamp(30px,8vw,44px)}.hero h2{font-size:18px}.feat{padding:0 16px 48px}.pw{width:min(82%,260px)}.code-ws-body{height:280px}.code-gutter{width:38px;padding:12px 6px 12px 4px;font-size:12.5px}.code-hl,.code-ta{padding:12px 12px;font-size:12.5px}}
-@media(max-width:520px){.chip{white-space:normal}.cta .btn{flex:1 1 150px}.code-ws-head{padding:8px 10px}}
+@media(max-width:1040px){.g4,.gh-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);min-height:auto;text-align:left;padding:24px 24px 36px;gap:28px}.pw{width:min(80%,400px);order:-1}.dash-split{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){.btn.menu{display:inline-flex}.top{padding:0 14px}.top-app .top-crumb,#health-text{display:none}nav{position:fixed;z-index:45;left:0;top:calc(56px + env(safe-area-inset-top,0px));width:260px;height:calc(100vh - 56px - env(safe-area-inset-top,0px));background:#090d1e;transform:translateX(-104%);transition:transform .22s ease;box-shadow:8px 0 28px rgba(0,0,0,.5)}nav.open{transform:none}.nav-close-btn{display:inline-flex}#nav-backdrop.open{display:block;position:fixed;inset:calc(56px + env(safe-area-inset-top,0px)) 0 0;background:rgba(4,6,16,.62);backdrop-filter:blur(2px);z-index:40}main{padding:18px 14px 36px;width:100%}.card,.gh-panel,.gh-res-hero{padding:16px}.g4,.g3{grid-template-columns:minmax(0,1fr)}.hero{padding:20px 16px 28px}.hero h1{font-size:clamp(30px,8vw,44px)}.hero h2{font-size:18px}.feat{margin:0 auto;padding:0 16px 48px}.pw{width:min(82%,280px)}.code-ws-body{height:280px}.code-gutter{width:38px;padding:12px 6px 12px 4px;font-size:12.5px}.code-hl,.code-ta{padding:12px 12px;font-size:12.5px}}
+@media(max-width:520px){.chip{white-space:normal}.cta .btn{flex:1 1 150px}.code-ws-head{padding:8px 10px}.gh-stat-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{
   body{background:#fff!important;color:#111!important}
   #sky,.top,nav,#nav-backdrop,#mb,#an,#toasts,.cta,select,.btn,textarea,.code-ws,.prog,.no-print,#sm-btn,input[type=file],.filters-bar{display:none!important}
@@ -225,21 +240,22 @@ const IC={
   rep:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
   doc:'<path d="M4 5h16M4 10h10M4 15h16M4 20h8"/>',
-  api:'<path d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM8 11l2 2-2 2M13 15h3"/>'
+  api:'<path d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM8 11l2 2-2 2M13 15h3"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8m-3 3l2 2"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'
 };
 const ic=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]||''}</svg>`;
 const NAV_GROUPS=[
   {
-    title:'EXPLORE',
-    items:[
-      {id:'home',label:'Home',icon:'home'},
-      {id:'dashboard',label:'Dashboard',icon:'dash'},
-      {id:'code-analysis',label:'Code Analysis',icon:'code'}
-    ]
-  },
-  {
     title:'',
     items:[
+      {id:'dashboard',label:'Dashboard',icon:'dash'},
+      {id:'code-analysis',label:'Code Analysis',icon:'code'},
+      {id:'github-review',label:'GitHub Repository Review',icon:'git'},
+      {id:'pdf-analysis',label:'PDF Analysis',icon:'pdf'},
+      {id:'history',label:'Analysis History',icon:'hist'},
+      {id:'reports',label:'Generated Reports',icon:'rep'},
       {id:'app-settings',label:'Settings',icon:'gear'}
     ]
   }
@@ -250,7 +266,7 @@ const NAV_TITLE_MAP={
   'code-analysis':'Code Analysis',
   history:'Analysis History',
   reports:'Generated Reports',
-  'github-review':'GitHub Review',
+  'github-review':'GitHub Repository Review',
   'pdf-analysis':'PDF Analysis',
   'app-settings':'Settings',
   'api-docs':'API Documentation'
@@ -262,10 +278,10 @@ const empty=t=>`<div class="empty">${t}</div>`;
 const legend=`<div class="sev"><span class="chip c-r">Critical</span><span class="chip c-a">Warning</span><span class="chip c-b">Informational</span><span class="chip c-g">Passed</span></div>`;
 const SECT=['Syntax Verification','Code Quality & Standards','Complexity Analysis','Security Vulnerabilities','Architecture Review','Refactoring Guidance'];
 const results=(secs,msg)=>`<div id="res-box" class="mt"><div class="row sp" style="margin-bottom:12px"><h3>Results</h3>${legend}</div>${secs.map(s=>`<details><summary>${s}</summary><div>${msg}</div></details>`).join('')}</div>`;
-const feats=[['code-analysis','Code Analysis','code','Upload or paste source code for static analysis, security checks, and complexity metrics.'],['github-review','GitHub Repository Review','git','Inspect repository structure, analyze push diffs, and track webhook quality gates.'],['pdf-analysis','PDF Analysis','pdf','Extract requirements from engineering PDFs, flag risks, and audit specification gaps.'],['reports','Documentation & Reports','doc','View saved quality reports, export findings, and generate module documentation.']];
+const feats=[['code-analysis','Code Analysis','code','Upload or paste source code to perform intelligent code analysis.'],['github-review','GitHub Repository Review','git','Connect a repository and analyze its code structure and quality.'],['pdf-analysis','PDF Analysis','pdf','Upload technical specification PDFs for analysis.'],['reports','Documentation Generator','doc','Generate structured technical documentation.']];
 const cards=()=>feats.map(f=>`<a class="card" href="#${f[0]}"><div class="ic">${ic(f[2])}</div><h3>${f[1]}</h3><p>${f[3]}</p></a>`).join('');
 const V={
-home:()=>`<section class="hero"><div><span class="badge">AI-Powered Developer Intelligence</span><h1>TechSpecAnalyser</h1><h2>Enter the Universe of Intelligent Code Analysis</h2><p>A developer code intelligence platform that analyzes source code, detects security vulnerabilities, audits GitHub repositories and pushes, and generates structured technical documentation.</p><div class="cta"><a class="btn lg" href="#code-analysis">Launch Code Analysis</a><a class="btn ghost lg" href="#features">Explore Features</a></div></div>
+home:()=>`<section class="hero"><div><h1>TechSpecAnalyser</h1><h2>Enter the Universe of Intelligent Code Analysis</h2><p>An AI-powered code intelligence platform that analyzes source code, detects potential issues, reviews GitHub repositories, and generates meaningful technical documentation.</p><div class="cta"><a class="btn" href="#code-analysis">Launch Code Analysis</a><a class="btn ghost" href="#features">Explore Features</a></div></div>
 <div class="pw" aria-hidden="true"><div class="rays"></div><div class="ring r1"></div><div class="ring r2"></div><div class="core"></div><div class="orbit" style="--i:4%;--t:22s"><b></b></div><div class="orbit" style="--i:12%;--t:34s;animation-direction:reverse"><b style="background:#93c5fd;box-shadow:0 0 10px #60a5fa"></b></div><div class="orbit" style="--i:0%;--t:50s"><b style="width:4px;height:4px"></b></div></div></section>
 <section class="feat" id="features"><div class="grid g4">${cards()}</div></section>`,
 dashboard:()=>`<div id="dash-root" class="view"><div class="card" style="text-align:center;padding:48px 20px;color:var(--mut)"><div class="spin" style="display:inline-block;margin-bottom:12px;width:22px;height:22px"></div><div>Loading code telemetry &amp; insights...</div></div></div>`,
@@ -283,17 +299,62 @@ def calculate_score(user_query):
         else:
             total -= i
     return total</textarea></div></div></div><div id="code-err" class="form-error"></div><div class="row sp mt"><span class="mut" id="code-hint" style="font-size:12.5px">Python runs AST, Radon complexity, Ruff quality, and Bandit security checks.</span><button type="button" class="btn lg" id="an"><span class="spin"></span>Analyze Code</button></div><div class="prog" id="pg"><i></i></div></div><div id="res-box" class="mt"><div class="card" style="text-align:center;padding:38px 20px;border:1px dashed var(--line);background:rgba(14,19,38,.48)"><div class="ic" style="margin:0 auto 12px">${ic('code')}</div><h3 style="color:var(--tx);font-size:17px">Code Analysis Results</h3><p class="mut" style="max-width:540px;margin:8px auto 0;font-size:13.5px;line-height:1.55">Paste or upload source code above and click <b>Analyze Code</b> to inspect syntax checks, quality rules, cyclomatic complexity, and security findings.</p></div></div>`,
-'github-review':()=>head('GitHub Repository & Push Analysis','Repository architecture review, commit diff quality scoring, and automated push webhook monitoring.')+`
-<div class="row" style="gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap">
-  <button type="button" class="btn sm tab-active" id="gh-tab-monitor" onclick="switchGithubTab('monitor')">Connected Repositories</button>
-  <button type="button" class="btn ghost sm" id="gh-tab-repo" onclick="switchGithubTab('repo')">Full Repository Review</button>
+'github-review':()=>head('GitHub Repository Review','Connect a GitHub repository to inspect architecture, code quality, security vulnerabilities, and technical issues.')+`
+<div class="gh-tabs">
+  <button type="button" class="btn sm tab-active" id="gh-tab-repo" onclick="switchGithubTab('repo')">Full Repository Review</button>
+  <button type="button" class="btn ghost sm" id="gh-tab-monitor" onclick="switchGithubTab('monitor')">Connected Repositories</button>
   <button type="button" class="btn ghost sm" id="gh-tab-push" onclick="switchGithubTab('push')">Commit Diff Explorer</button>
   <button type="button" class="btn ghost sm" id="gh-tab-webhook" onclick="switchGithubTab('webhook')">Webhook &amp; CI/CD</button>
 </div>
 
+<!-- SECTION 1: FULL REPOSITORY REVIEW (DEFAULT) -->
+<div id="gh-section-repo">
+  <div class="gh-panel">
+    <div class="gh-form-row">
+      <div style="flex:2.6;min-width:240px">
+        <label class="field-label" for="url">GitHub Repository URL</label>
+        <input type="text" id="url" placeholder="https://github.com/owner/repository" aria-label="Repository URL">
+      </div>
+      <div style="flex:1;min-width:130px;max-width:180px">
+        <label class="field-label" for="gh-branch">Branch (optional)</label>
+        <input type="text" id="gh-branch" placeholder="main" aria-label="Branch">
+      </div>
+      <div class="row" style="gap:8px;flex:none">
+        <button type="button" class="btn ghost" id="gh-sample">Sample Repo</button>
+        <button type="button" class="btn" id="an"><span class="spin"></span>Analyze Repository</button>
+      </div>
+    </div>
+    <div id="gh-repo-err" class="form-error"></div>
+    <details class="gh-auth-box">
+      <summary>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span style="color:#fbbf24;display:inline-flex;align-items:center">${ic('key')}</span>
+          <span>Private Repository &amp; Authentication (Optional)</span>
+        </span>
+      </summary>
+      <div style="padding:12px 14px">
+        <p class="mut" style="font-size:12.5px;margin:0 0 8px">To inspect private repositories or avoid GitHub REST API rate limits, provide a Personal Access Token (PAT). Tokens are used in-memory only and never persisted.</p>
+        <input type="password" id="gh-token" placeholder="ghp_... or github_pat_..." style="max-width:440px" aria-label="GitHub Token">
+      </div>
+    </details>
+    <div class="prog" id="pg" style="margin-top:14px"><i></i></div>
+    <div id="pg-status" class="mut" style="font-size:12.5px;margin-top:8px;display:none;align-items:center;gap:8px">
+      <span class="spin" style="display:inline-block;width:13px;height:13px;border-width:1.5px"></span>
+      <span id="pg-text">Connecting to GitHub REST API...</span>
+    </div>
+  </div>
+  <div id="github-results" class="mt">
+    <div class="gh-panel" style="text-align:center;padding:34px 20px;border-style:dashed;background:rgba(12,17,34,.5)">
+      <div class="ic" style="margin:0 auto 12px">${ic('git')}</div>
+      <h3 style="color:var(--tx);font-size:16.5px">Ready to Inspect a Repository</h3>
+      <p class="mut" style="max-width:540px;margin:8px auto 0;font-size:13.5px;line-height:1.55">Enter a public or private GitHub repository URL above—or load the sample repository—to run static analysis, architecture review, and repository health scoring.</p>
+    </div>
+  </div>
+</div>
+
 <!-- SECTION 0: CONNECTED REPOSITORIES & MONITOR -->
-<div id="gh-section-monitor">
-  <div class="card" style="margin-bottom:18px">
+<div id="gh-section-monitor" style="display:none">
+  <div class="gh-panel" style="margin-bottom:18px">
     <div class="row sp" style="margin-bottom:14px;gap:10px">
       <div>
         <h3 style="font-size:16px;margin:0;color:var(--tx)">Connect Repository for Automated Push Analysis</h3>
@@ -319,51 +380,9 @@ def calculate_score(user_query):
   </div>
 
   <div id="connected-repos-container">
-    <div class="card" style="text-align:center;padding:28px;color:var(--mut)">
+    <div class="gh-panel" style="text-align:center;padding:28px;color:var(--mut)">
       <span class="spin" style="display:inline-block;width:15px;height:15px;border-width:1.5px"></span>
       <span style="margin-left:8px">Loading connected repositories...</span>
-    </div>
-  </div>
-</div>
-
-<!-- SECTION 1: FULL REPOSITORY REVIEW -->
-<div id="gh-section-repo" style="display:none">
-  <div class="card">
-    <div class="row" style="gap:10px;align-items:flex-end;margin-bottom:12px">
-      <div style="flex:2.4;min-width:240px">
-        <label class="field-label" for="url">GitHub Repository URL</label>
-        <input type="text" id="url" placeholder="https://github.com/owner/repository" aria-label="Repository URL">
-      </div>
-      <div style="flex:1;min-width:130px;max-width:180px">
-        <label class="field-label" for="gh-branch">Branch (optional)</label>
-        <input type="text" id="gh-branch" placeholder="main" aria-label="Branch">
-      </div>
-      <div class="row" style="gap:8px">
-        <button type="button" class="btn ghost" id="gh-sample">Sample Repo</button>
-        <button type="button" class="btn" id="an"><span class="spin"></span>Analyze Repository</button>
-      </div>
-    </div>
-    <div id="gh-repo-err" class="form-error"></div>
-    <div style="margin-top:10px">
-      <details style="width:100%;background:rgba(8,11,26,.45);border:1px solid var(--line);border-radius:10px;margin-bottom:0">
-        <summary style="padding:10px 14px;font-size:13px;color:var(--mut)">Private Repository Authentication (Optional)</summary>
-        <div style="padding:12px 14px">
-          <p class="mut" style="font-size:12.5px;margin:0 0 8px">To analyze private repositories or bypass public API rate limits, enter a GitHub Personal Access Token (PAT). Tokens are used in-memory only.</p>
-          <input type="password" id="gh-token" placeholder="ghp_... or github_pat_..." style="max-width:440px" aria-label="GitHub Token">
-        </div>
-      </details>
-    </div>
-    <div class="prog" id="pg" style="margin-top:14px"><i></i></div>
-    <div id="pg-status" class="mut" style="font-size:12.5px;margin-top:8px;display:none;align-items:center;gap:8px">
-      <span class="spin" style="display:inline-block;width:13px;height:13px;border-width:1.5px"></span>
-      <span id="pg-text">Connecting to GitHub REST API...</span>
-    </div>
-  </div>
-  <div id="github-results" class="mt">
-    <div class="card" style="text-align:center;padding:38px 20px;border:1px dashed var(--line);background:rgba(14,19,38,.48)">
-      <div class="ic" style="margin:0 auto 12px">${ic('git')}</div>
-      <h3 style="color:var(--tx);font-size:17px">GitHub Repository Review Ready</h3>
-      <p class="mut" style="max-width:540px;margin:8px auto 0;font-size:13.5px;line-height:1.55">Enter a GitHub repository URL above or load the sample repository to inspect repository metadata, directory structure, static vulnerabilities, and architecture recommendations.</p>
     </div>
   </div>
 </div>
@@ -1374,18 +1393,29 @@ function renderGithubOutput(data, scrollIntoView = true) {
   `;
 
   // 3. Static Analysis Results Section (Redesigned Compact UI)
-  const filteredFindings = enhancedFindings.filter(f => {
-    if (GH_FILTERS.sev !== 'ALL') {
-      if (f.severity !== GH_FILTERS.sev) return false;
-    }
-    if (GH_FILTERS.tool !== 'ALL') {
-      const tool = (f.tool || '').toLowerCase();
-      if (!tool.includes(GH_FILTERS.tool.toLowerCase())) return false;
-    }
-    return true;
-  });
-
   const toolsRan = (data.tools || []).filter(t => t.ran);
+  const passedTools = toolsRan.filter(t => {
+    const tName = (t.name || '').toLowerCase();
+    return !enhancedFindings.some(f => (f.tool || '').toLowerCase().includes(tName));
+  });
+  const passedChecks = passedTools.length
+    ? passedTools.map(t => ({
+        name: `${t.name}${t.version ? ' (' + t.version + ')' : ''}`,
+        detail: 'Zero issues reported by this analyzer.'
+      }))
+    : (enhancedFindings.length === 0 ? [{ name: 'Static Analysis Suite', detail: 'No issues detected across analyzed repository files.' }] : []);
+
+  const filteredFindings = GH_FILTERS.sev === 'PASSED'
+    ? []
+    : enhancedFindings.filter(f => {
+        if (GH_FILTERS.sev !== 'ALL' && f.severity !== GH_FILTERS.sev) return false;
+        if (GH_FILTERS.tool !== 'ALL') {
+          const tool = (f.tool || '').toLowerCase();
+          if (!tool.includes(GH_FILTERS.tool.toLowerCase())) return false;
+        }
+        return true;
+      });
+
   const toolLabels = toolsRan.map(t => `${t.name}${t.version ? ' (' + t.version + ')' : ''}`).join(', ') || 'static_analyzer';
   const toolOptions = Array.from(new Set(enhancedFindings.map(f => (f.tool || 'static_analyzer').toLowerCase())))
     .map(t => `<option value="${t}" ${GH_FILTERS.tool.toLowerCase() === t ? 'selected' : ''}>Tool: ${t}</option>`)
@@ -1396,11 +1426,30 @@ function renderGithubOutput(data, scrollIntoView = true) {
   const displayedFindings = filteredFindings.slice(0, displayLimit);
   const hasMoreFindings = filteredFindings.length > displayLimit;
 
-  const staticFindingsHtml = enhancedFindings.length === 0 ? `
-    <div style="padding:14px 18px;background:rgba(74,222,128,.04);border:1px dashed rgba(74,222,128,.2);border-radius:8px;color:var(--grn);font-size:13px;display:flex;align-items:center;gap:8px">
-      <span>✅</span>
-      <span>No issues detected in this category. All checks completed successfully.</span>
+  const passedChecksHtml = passedChecks.length ? `
+    <div style="margin-top:${filteredFindings.length ? '12px' : '0'};display:flex;flex-direction:column;gap:6px">
+      ${passedChecks.map(p => `
+        <div style="padding:9px 12px;background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.2);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px">
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--grn);font-weight:500">
+            ${ic('check')}
+            <span>${escapeHtml(p.name)}</span>
+          </span>
+          <span class="mut" style="font-size:12px">${escapeHtml(p.detail)}</span>
+        </div>
+      `).join('')}
     </div>
+  ` : '';
+
+  const staticFindingsHtml = GH_FILTERS.sev === 'PASSED' ? (passedChecksHtml || `
+    <div class="mut" style="padding:12px 16px;background:rgba(16,22,43,.4);border-radius:8px;font-size:12.5px">
+      No analyzers completed with zero findings in this run.
+    </div>
+  `) : (enhancedFindings.length === 0 ? `
+    <div style="padding:12px 16px;background:rgba(74,222,128,.05);border:1px dashed rgba(74,222,128,.24);border-radius:8px;color:var(--grn);font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      ${ic('check')}
+      <span>No issues detected across analyzed repository files. All checks passed.</span>
+    </div>
+    ${passedChecksHtml}
   ` : (filteredFindings.length === 0 ? `
     <div class="mut" style="padding:12px 16px;background:rgba(16,22,43,.4);border-radius:8px;font-size:12.5px">
       No static analysis findings match the selected filter (${GH_FILTERS.sev} / ${GH_FILTERS.tool}).
@@ -1448,7 +1497,7 @@ function renderGithubOutput(data, scrollIntoView = true) {
               </div>
               ${f.ref ? `
                 <div style="margin-top:8px;font-size:11.5px">
-                  <a href="${escapeHtml(f.ref)}" target="_blank" rel="noopener" style="color:var(--blu);text-decoration:none">🔗 Reference Documentation ↗</a>
+                  <a href="${escapeHtml(f.ref)}" target="_blank" rel="noopener" style="color:var(--blu);text-decoration:none">Reference Documentation ↗</a>
                 </div>
               ` : ''}
             </div>
@@ -1462,25 +1511,28 @@ function renderGithubOutput(data, scrollIntoView = true) {
           </button>
         </div>
       ` : ''}
+      ${GH_FILTERS.sev === 'ALL' ? passedChecksHtml : ''}
     </div>
-  `);
+  `));
 
   const staticAnalysisHtml = `
     <div style="padding:2px 0">
       <!-- Compact Summary & Filter Row -->
       <div class="row sp" style="align-items:center;padding:8px 12px;background:rgba(8,11,26,.6);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:12px;flex-wrap:wrap;gap:8px">
-        <div class="row" style="gap:8px;align-items:center">
+        <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
           <span style="font-weight:600;color:var(--tx)">Total Issues: <span style="color:${enhancedFindings.length ? 'var(--red)' : 'var(--grn)'}">${enhancedFindings.length}</span></span>
-          <span class="chip c-r" style="font-size:10px;padding:1px 6px">Crit: ${critCount}</span>
-          <span class="chip c-a" style="font-size:10px;padding:1px 6px">Warn: ${warnCount}</span>
+          <span class="chip c-r" style="font-size:10px;padding:1px 6px">Critical: ${critCount}</span>
+          <span class="chip c-a" style="font-size:10px;padding:1px 6px">Warning: ${warnCount}</span>
           <span class="chip c-b" style="font-size:10px;padding:1px 6px">Info: ${infoCount}</span>
+          <span class="chip c-g" style="font-size:10px;padding:1px 6px">Passed: ${passedChecks.length}</span>
         </div>
-        <div class="row" style="gap:8px;align-items:center">
+        <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
           <select style="width:auto;min-height:30px;padding:3px 10px;font-size:12px" onchange="setGhFilter('sev', this.value)" aria-label="Filter Severity">
             <option value="ALL" ${GH_FILTERS.sev === 'ALL' ? 'selected' : ''}>All Severities (${enhancedFindings.length})</option>
             <option value="CRITICAL" ${GH_FILTERS.sev === 'CRITICAL' ? 'selected' : ''}>Critical (${critCount})</option>
             <option value="WARNING" ${GH_FILTERS.sev === 'WARNING' ? 'selected' : ''}>Warning (${warnCount})</option>
             <option value="INFORMATIONAL" ${GH_FILTERS.sev === 'INFORMATIONAL' ? 'selected' : ''}>Informational (${infoCount})</option>
+            <option value="PASSED" ${GH_FILTERS.sev === 'PASSED' ? 'selected' : ''}>Passed Checks (${passedChecks.length})</option>
           </select>
           <select style="width:auto;min-height:30px;padding:3px 10px;font-size:12px" onchange="setGhFilter('tool', this.value)" aria-label="Filter Tool">
             <option value="ALL" ${GH_FILTERS.tool === 'ALL' ? 'selected' : ''}>All Tools</option>
@@ -1584,110 +1636,120 @@ function renderGithubOutput(data, scrollIntoView = true) {
   }).join('');
 
   // Assemble Main Output
+  const branchName = data.branch || repo.default_branch || 'main';
+  const statusLabel = (data.status || 'completed').toUpperCase();
+  const repoDesc = (repo.description && !/^(not available|none|n\/a)$/i.test(String(repo.description).trim())) ? repo.description : '';
   el.innerHTML = `
-    <!-- Top Summary Banner -->
-    <div class="card mt" style="background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(59,130,246,.12));border:1px solid rgba(196,181,253,.3);margin-bottom:18px">
-      <div class="row sp" style="align-items:center;margin-bottom:16px">
-        <div class="row" style="gap:10px">
-          <img src="/favicon.png" width="28" height="28" style="border-radius:50%;box-shadow:0 0 12px rgba(139,92,246,.8)" alt="Logo">
-          <div>
-            <h2 style="font-size:22px;margin:0">${escapeHtml(repo.full_name || data.input_name)}</h2>
-            <div class="mut" style="font-size:12.5px;margin-top:2px">GitHub Repository Review & Architecture Intelligence · Analysis ID: ${escapeHtml(data.analysis_id || 'COMPLETED')}</div>
+    <!-- Repository Analysis Result Card -->
+    <div class="gh-res-hero">
+      <div class="row sp" style="align-items:flex-start;gap:14px">
+        <div style="display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1">
+          <img src="/favicon.png" width="28" height="28" style="border-radius:50%;box-shadow:0 0 10px rgba(139,92,246,.45);flex:none;margin-top:2px" alt="TechSpecAnalyser">
+          <div style="min-width:0;flex:1">
+            <h2 style="font-size:20px;margin:0;line-height:1.25;overflow-wrap:anywhere">${escapeHtml(repo.full_name || data.input_name)}</h2>
+            ${repoDesc ? `<p class="mut" style="font-size:13px;margin:5px 0 0;line-height:1.45">${escapeHtml(repoDesc)}</p>` : ''}
+            <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">
+              <span class="chip c-b" style="font-size:11.5px">Branch: ${escapeHtml(branchName)}</span>
+              <span class="chip ${repo.private ? 'c-a' : 'c-g'}" style="font-size:11.5px">${repo.private ? 'Private' : 'Public'}</span>
+              ${repo.primary_language ? `<span class="chip" style="font-size:11.5px;background:rgba(196,181,253,.08);color:var(--l)">${escapeHtml(repo.primary_language)}</span>` : ''}
+              <span class="chip c-g" style="font-size:11.5px">Status: ${escapeHtml(statusLabel)}</span>
+              <span class="mut" style="font-size:11.5px;font-family:var(--mono)">ID: ${escapeHtml(data.analysis_id || 'COMPLETED')}</span>
+            </div>
           </div>
         </div>
-        <div class="row" style="gap:8px">
-          <a href="${escapeHtml(repo.html_url || ('https://github.com/' + (repo.full_name || '')))}" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 14px;font-size:12.5px;animation:none">GitHub ↗</a>
-          <button type="button" class="btn ghost" onclick="exportAnalysisPDF()" style="padding:8px 16px;animation:none">📄 Export PDF Report</button>
+        <div class="row" style="gap:8px;flex:none">
+          <a href="${escapeHtml(repo.html_url || ('https://github.com/' + (repo.full_name || '')))}" target="_blank" rel="noopener" class="btn ghost sm">GitHub ↗</a>
+          <button type="button" class="btn ghost sm" onclick="exportAnalysisPDF()">Export PDF</button>
         </div>
       </div>
 
-      <!-- Metrics Grid -->
-      <div class="grid g4 mt" style="gap:10px">
-        <div style="background:rgba(8,11,26,.6);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
-          <small class="mut">Files Scanned / Analysed</small>
-          <div style="font-size:22px;font-weight:700;color:var(--tx);margin-top:2px">${tree.total_files || 0} <span style="font-size:13px;color:var(--mut)">/ ${metrics.total_files_analysed || 0} analysed</span></div>
+      <!-- Compact Aligned Statistics Cards -->
+      <div class="gh-stat-grid">
+        <div class="gh-stat">
+          <span class="gh-stat-label">Files Scanned / Analysed</span>
+          <div class="gh-stat-val">${tree.total_files || 0} <span style="font-size:13px;font-weight:500;color:var(--mut)">/ ${metrics.total_files_analysed || 0} analysed</span></div>
         </div>
-        <div style="background:rgba(8,11,26,.6);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
-          <small class="mut">Total Issues Detected</small>
-          <div style="font-size:22px;font-weight:700;color:${enhancedFindings.length ? 'var(--red)' : 'var(--grn)'};margin-top:2px">${enhancedFindings.length}</div>
+        <div class="gh-stat">
+          <span class="gh-stat-label">Total Issues Detected</span>
+          <div class="gh-stat-val" style="color:${enhancedFindings.length ? 'var(--red)' : 'var(--grn)'}">${enhancedFindings.length}</div>
         </div>
-        <div style="background:rgba(8,11,26,.6);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
-          <small class="mut">Severity Breakdown</small>
-          <div class="row" style="gap:6px;margin-top:6px">
-            <span class="chip c-r" style="font-size:11px">Crit: ${critCount}</span>
-            <span class="chip c-a" style="font-size:11px">Warn: ${warnCount}</span>
-            <span class="chip c-b" style="font-size:11px">Info: ${infoCount}</span>
+        <div class="gh-stat">
+          <span class="gh-stat-label">Severity Breakdown</span>
+          <div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap">
+            <span class="chip c-r" style="font-size:10.5px;padding:2px 7px">Crit: ${critCount}</span>
+            <span class="chip c-a" style="font-size:10.5px;padding:2px 7px">Warn: ${warnCount}</span>
+            <span class="chip c-b" style="font-size:10.5px;padding:2px 7px">Info: ${infoCount}</span>
+            <span class="chip c-g" style="font-size:10.5px;padding:2px 7px">Pass: ${passedChecks.length}</span>
           </div>
         </div>
-        <div style="background:rgba(8,11,26,.6);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">
-          <small class="mut">Repository Health Score</small>
-          <div style="font-size:22px;font-weight:700;color:${scoreColor};margin-top:2px">
-            ${scoreDisplay}
-          </div>
+        <div class="gh-stat">
+          <span class="gh-stat-label">Repository Health Score</span>
+          <div class="gh-stat-val" style="color:${scoreColor}">${scoreDisplay}</div>
         </div>
       </div>
 
-      <div style="font-size:12px;color:var(--mut);margin-top:12px;line-height:1.5">
-        ℹ️ <b>Scoring Methodology:</b> ${escapeHtml(metrics.scoring_methodology || 'Score starts at 100, penalized by Critical vulnerabilities and Warnings, adjusted for test suites and complexity.')}
+      <div class="gh-method">
+        <span style="color:var(--blu);display:inline-flex;align-items:center;margin-top:1px">${ic('info')}</span>
+        <span><b style="color:var(--tx)">Scoring Methodology:</b> ${escapeHtml(metrics.scoring_methodology || 'Score starts at 100, penalized by Critical vulnerabilities and Warnings, adjusted for test suites and complexity.')}</span>
       </div>
     </div>
 
-    <!-- The 5 Expandable Sections (Preserved Exactly) -->
-    <details open style="margin-bottom:14px;border:1px solid rgba(196,181,253,.22);border-radius:12px;overflow:hidden;background:rgba(16,22,43,.75)">
-      <summary style="padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(16,22,43,.9)">
+    <!-- Structured Analysis Result Sections -->
+    <details open class="gh-section">
+      <summary>
         <div class="row" style="gap:10px">
-          <b style="font-size:15px;color:var(--tx)">1. Repository Information</b>
-          <span class="chip c-b" style="font-size:12px">${escapeHtml(repo.primary_language || 'Repo Info')}</span>
+          <b style="font-size:14.5px;color:var(--tx)">1. Repository Information</b>
+          <span class="chip c-b" style="font-size:11.5px">${escapeHtml(repo.primary_language || 'Metadata')}</span>
         </div>
         <span class="chip c-g">READY</span>
       </summary>
-      <div style="padding:16px 20px 20px">${repoInfoHtml}</div>
+      <div>${repoInfoHtml}</div>
     </details>
 
-    <details open style="margin-bottom:14px;border:1px solid rgba(196,181,253,.22);border-radius:12px;overflow:hidden;background:rgba(16,22,43,.75)">
-      <summary style="padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(16,22,43,.9)">
+    <details open class="gh-section">
+      <summary>
         <div class="row" style="gap:10px">
-          <b style="font-size:15px;color:var(--tx)">2. File Structure</b>
-          <span class="chip" style="font-size:12px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.25);color:var(--l)">${tree.total_files || 0} Files · ${tree.total_folders || 0} Folders</span>
+          <b style="font-size:14.5px;color:var(--tx)">2. File Structure</b>
+          <span class="chip" style="font-size:11.5px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.22);color:var(--l)">${tree.total_files || 0} Files · ${tree.total_folders || 0} Folders</span>
         </div>
         <span class="chip c-g">CLASSIFIED</span>
       </summary>
-      <div style="padding:16px 20px 20px">${fileStructureHtml}</div>
+      <div>${fileStructureHtml}</div>
     </details>
 
-    <details open style="margin-bottom:14px;border:1px solid rgba(196,181,253,.22);border-radius:12px;overflow:hidden;background:rgba(16,22,43,.75)">
-      <summary style="padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(16,22,43,.9)">
+    <details open class="gh-section">
+      <summary>
         <div class="row" style="gap:10px">
-          <b style="font-size:15px;color:var(--tx)">3. Static Analysis Results</b>
-          <span class="chip" style="font-size:12px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.25);color:var(--l)">${enhancedFindings.length} Issue(s)</span>
+          <b style="font-size:14.5px;color:var(--tx)">3. Static Analysis Results</b>
+          <span class="chip" style="font-size:11.5px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.22);color:var(--l)">${enhancedFindings.length} Issue(s) · ${passedChecks.length} Passed</span>
         </div>
-        <div class="row" style="gap:10px">
+        <div class="row" style="gap:8px">
           ${critCount ? '<span class="chip c-r">CRITICAL</span>' : (warnCount ? '<span class="chip c-a">WARNING</span>' : '<span class="chip c-g">PASSED</span>')}
         </div>
       </summary>
-      <div style="padding:16px 20px 20px">${staticAnalysisHtml}</div>
+      <div>${staticAnalysisHtml}</div>
     </details>
 
-    <details open style="margin-bottom:14px;border:1px solid rgba(196,181,253,.22);border-radius:12px;overflow:hidden;background:rgba(16,22,43,.75)">
-      <summary style="padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(16,22,43,.9)">
+    <details open class="gh-section">
+      <summary>
         <div class="row" style="gap:10px">
-          <b style="font-size:15px;color:var(--tx)">4. Architectural Review & Assessment</b>
-          <span class="chip c-b" style="font-size:12px">Architecture Audit</span>
+          <b style="font-size:14.5px;color:var(--tx)">4. Architectural Review &amp; Assessment</b>
+          <span class="chip c-b" style="font-size:11.5px">Architecture Audit</span>
         </div>
         <span class="chip c-g">COMPLETED</span>
       </summary>
-      <div style="padding:16px 20px 20px">${aiReviewHtml}</div>
+      <div>${aiReviewHtml}</div>
     </details>
 
-    <details open style="margin-bottom:14px;border:1px solid rgba(196,181,253,.22);border-radius:12px;overflow:hidden;background:rgba(16,22,43,.75)">
-      <summary style="padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(16,22,43,.9)">
+    <details open class="gh-section">
+      <summary>
         <div class="row" style="gap:10px">
-          <b style="font-size:15px;color:var(--tx)">5. Improvement Suggestions</b>
-          <span class="chip" style="font-size:12px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.25);color:var(--l)">${suggestions.length} Recommendation(s)</span>
+          <b style="font-size:14.5px;color:var(--tx)">5. Improvement Suggestions</b>
+          <span class="chip" style="font-size:11.5px;background:rgba(196,181,253,.08);border-color:rgba(196,181,253,.22);color:var(--l)">${suggestions.length} Recommendation(s)</span>
         </div>
         <span class="chip c-b">ACTIONABLE</span>
       </summary>
-      <div style="padding:16px 20px 20px">${suggestionsHtml}</div>
+      <div>${suggestionsHtml}</div>
     </details>
   `;
 
@@ -4179,14 +4241,14 @@ function render(){
     }else{
       const title=NAV_TITLE_MAP[k]||'Dashboard';
       topH.innerHTML=`
-        <div class="row" style="gap:8px;align-items:center;min-width:0;flex:1;flex-wrap:nowrap">
+        <div class="row" style="gap:10px;align-items:center;min-width:0;flex:1;flex-wrap:nowrap">
           <button type="button" class="btn ghost sm menu" id="mb" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
           <a class="logo" href="#home" style="flex:none">
-            <img src="/favicon.png" class="logo-mark" width="26" height="26" alt="TechSpecAnalyser">
-            <span class="top-brand-text" style="color:var(--mut);font-weight:500;font-size:13.5px">TechSpecAnalyser</span>
+            <img src="/favicon.png" class="logo-mark" width="24" height="24" alt="TechSpecAnalyser">
+            <span style="color:#f8fafc;font-weight:600;font-size:14.5px">TechSpecAnalyser</span>
           </a>
-          <span class="top-brand-text" style="color:var(--mut);opacity:.5;flex:none">›</span>
-          <span style="color:#f8fafc;font-weight:600;font-size:13.5px;white-space:nowrap;flex:none">${escapeHtml(title)}</span>
+          <span class="top-crumb" style="color:var(--mut);opacity:.5;flex:none">›</span>
+          <span class="top-crumb" style="color:var(--l);font-weight:500;font-size:13.5px;white-space:nowrap;flex:none">${escapeHtml(title)}</span>
         </div>
         <div class="tl">
           <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#94a3b8;white-space:nowrap" title="Backend connection status">
@@ -4214,7 +4276,7 @@ function render(){
       <div class="nav-scroll">
         ${NAV_GROUPS.map(g=>`
           <div class="nav-group">
-            ${g.title?`<span class="nav-group-title">${g.title}</span>`:'<div class="nav-divider" aria-hidden="true"></div>'}
+            ${g.title?`<span class="nav-group-title">${g.title}</span>`:''}
             ${g.items.map(it=>`
               <a href="${it.href||'#'+it.id}" ${it.external?'target="_blank" rel="noopener"':''} class="nav-item ${it.id===k?'on':''}" onclick="closeMobileNav()">
                 <span class="nav-ico">${ic(it.icon)}</span>
